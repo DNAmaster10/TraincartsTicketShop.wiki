@@ -7,6 +7,8 @@ Gui Names and Gui IDs are handled differently within the plugin code. While comm
 * A variable called `guiName` is actually referring to the unique name of a Gui.
 * A variable called `guiDisplayName` is actually referring to the physical text displayed at the top of a gui or within a message.
 
+We've opted to use the Bukkit.getScheduler.runTask() method, and other related methods, to switch between executing code synchronously and asynchronously. We found this to be more readable and easier to understand than scheduling methods held in a separate class.
+
 ## Commands 
 ### Command System
 Currently, we're using a custom plugin "command system" for handling commands. There are plans to migrate over to something more robust, such as [Brigadier](https://github.com/Mojang/brigadier), or something similar, in the future.
@@ -24,4 +26,8 @@ For example, the `OpenGuiCommandHandler` requires database access in order to ve
 Within all command handlers, you'll be able to find a couple of methods.
 * checkSync() - Checks things such as syntax, whether the correct number of arguments have been entered etc
 * checkAsync() (Async Command Handler only) - Checks whether things such as gui names are valid in the database
-* execute() - Performs the actions for the command. This is run either sync or async depending on the command handler it extends from.
+* execute() - Performs the actions for the command. This is run either sync or async, depending on the command handler it extends from.
+
+### Tab completion
+Tab completion refers to the ability to press "tab" while typing a command, and to have it autofill the next argument.
+
