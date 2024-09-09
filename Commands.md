@@ -14,3 +14,7 @@ The plugin's commands are divided up into multiple different categories.
 ## Gui Commands
 
 ### `/tshop gui create`
+Creates a new gui.
+
+Format: `/tshop gui create <Gui ID> <Option Name>`
+Example: `/tshop gui create testGui "Test Gui"`
