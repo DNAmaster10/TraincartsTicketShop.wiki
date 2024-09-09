@@ -17,4 +17,5 @@ The plugin's commands are divided up into multiple different categories.
 Creates a new gui.
 
 Format: `/tshop gui create <Gui ID> <Option Name>`
+
 Example: `/tshop gui create testGui "Test Gui"`
