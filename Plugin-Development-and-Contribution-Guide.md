@@ -1,6 +1,12 @@
 This section of the wiki is targeted at those interested in furthering their understanding of how the plugin works, and for those looking to contribute.
 
 # Broad Overview
+## Must-knows
+Gui Names and Gui IDs are handled differently within the plugin code. While commands may prompt for a "Gui ID", we actually call these IDs "Gui Names" within the plugin code. This is due to the fact that, within the database, Guis are stored with both a numerical ID and a string "name". We decided it would be best to avoid this distinction within commands, since the player may find the naming confusing. They don't ever need access to the numerical ID, and all commands expect a "name". For the purposes of this guide, and the plugin's codebase:
+* A variable called `guiId` is actually referring to the numerical ID in the database.
+* A variable called `guiName` is actually referring to the unique name of a Gui.
+* A variable called `guiDisplayName` is actually referring to the physical text displayed at the top of a gui or within a message.
+
 ## Commands 
 ### Command System
 Currently, we're using a custom plugin "command system" for handling commands. There are plans to migrate over to something more robust, such as [Brigadier](https://github.com/Mojang/brigadier), or something similar, in the future.
@@ -10,3 +16,7 @@ Currently, most command related things can be found under the "commands" package
 When a command is executed, it is first routed through the `onCommand` method of the `CommandDispatcher` class. This method evaluates the first and second arguments used in the command to decide which method should be executed.
 
 For example, the command `/tshop gui open` command will be routed through this method to the `OpenGuiCommandHandler().handle()` method.
+
+Command handlers can extend from one of two possible classes. This being the `SyncCommandHandler` class, and the `AsyncCommandHandler` class. As the name implies, the `SyncCommandHandler` should be used for commands which do not require asynchronous functionalist, while the `AsyncCommandHandler` should be used for commands which do.
+
+For example, the `OpenGuiCommandHandler` requires database access in order to verify that the entered gui name is valid. All database queries need to be run asynchronously as to not block the main server thread. The `TicketRenameCommandHandler`, however, does not need to be run asynchronously, as it does not require database access.
