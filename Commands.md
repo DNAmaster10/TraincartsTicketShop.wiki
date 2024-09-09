@@ -66,4 +66,71 @@ Examples:
 
 Note that Gui deletion _cannot be undone_. A player must either own a Gui, or have the Gui delete administrator permission node enabled, in order to use this command. A window will be opened to confirm the deletion. It's always possible for the console, or a command block, to execute this command, regardless of who owns the gui. Note that executing this command from the console or from a command block _will not_ ask you to confirm the action.
 
-### 
+### `/tshop gui rename`
+Renames the gui to something else.
+
+Format: `/tshop gui rename <Gui ID> <New Name>`
+
+Examples:
+* `/tshop gui rename testGui "This is a new name!"`
+* `/tshop gui rename exampleGui "This is &1a new &bname with chat formatting!"`
+
+### `/tshop gui setId`
+Changes the ID of a gui.
+
+Format: `/tshop gui setId <Old ID> <New ID>`
+
+Examples:
+* `/tshop gui setId testGui newGuiId`
+* `/tshop gui setId exampleGui notExampleGui`
+
+Note that any signs which point to the old gui ID will need to be updated.
+
+### `/tshop gui transfer`
+Transfers the gui from one player to another player.
+
+Format: `/tshop gui transfer <Gui ID> <Player Username>`
+
+Examples:
+* `/tshop gui transfer testGui steve`
+* `/tshop gui transfer exampleGui bob`
+
+### `/tshop gui addEditor`
+Adds another player as an editor to a Gui, allowing them to edit the given Gui.
+
+Format: `/tshop gui addEditor <Gui ID> <Player Username>`
+
+Examples:
+* `/tshop gui addEditor testGui steve`
+* `/tshop gui addEditor exampleGui bob`
+
+Note that only the owner of a Gui, or a player with administrative privileges, is able to add an editor to a Gui.
+
+### `/tshop gui removeEditor`
+Removes a player as an editor of a gui.
+
+Format: `/tshop gui removeEditor <Gui ID> <Player Username>`
+
+Examples:
+* `/tshop gui removeEditor testGui steve`
+* `/tshop gui removeEditor exampleGui bob`
+
+Note that only the owner of a Gui, or a player with administrative privileges, is able to remove an editor from a Gui.
+
+### `/tshop gui searchLinks`
+Allows a player to search for links within a gui using their display names.
+
+Format: `/tshop gui searchLinks <Gui ID> <Search Term>`
+
+Examples:
+* `/tshop gui searchLinks testGui "Sunny Station"`
+* `/tshop gui searchLinks exampleGui sunny`
+
+### `/tshop gui searchTickets`
+Allows a player to search for tickets within a gui using their display names.
+
+Format: `/tshop gui searchTickets <Gui ID> <Search Term>`
+
+Examples:
+* `/tshop gui searchTickets testGui "Sunny Station"`
+* `/tshop gui searchTickets exampleGui sunny`
