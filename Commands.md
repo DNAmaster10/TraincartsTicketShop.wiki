@@ -16,6 +16,30 @@ The plugin's commands are divided up into multiple different categories.
 ### `/tshop gui create`
 Creates a new gui.
 
-Format: `/tshop gui create <Gui ID> <Option Name>`
+Format: `/tshop gui create <Gui ID> <Optional Name>`
 
-Example: `/tshop gui create testGui "Test Gui"`
+Examples: 
+* `/tshop gui create testGui "Test Gui"`
+* `/tshop gui create exampleGui`
+
+Gui IDs must be unique. If no name is entered, the Gui ID will be used as the name instead. Gui IDs are _case insensitive_ when being accessed. 
+
+### `/tshop gui open`
+Opens a gui in shop view.
+
+Format: `/tshop gui open <Gui ID>`
+
+Examples:
+* `/tshop gui open testGui`
+* `/tshop gui open exampleGui`
+
+### `/tshop gui edit`
+Opens a gui in edit view.
+
+Format: `/tshop gui edit <Gui ID>`
+
+Examples:
+* `/tshop gui edit testGui`
+* `/tshop gui edit exampleGui`
+
+Refer to the section of this wiki relating to editing a gui for more information about how this view works.
