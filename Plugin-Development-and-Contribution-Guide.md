@@ -1,0 +1,1 @@
+This section of the wiki is targeted at those interested in furthering their understanding of how the plugin works, and for those looking to contribute.
