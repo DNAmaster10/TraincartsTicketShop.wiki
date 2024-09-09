@@ -17,6 +17,11 @@ When a command is executed, it is first routed through the `onCommand` method of
 
 For example, the command `/tshop gui open` command will be routed through this method to the `OpenGuiCommandHandler().handle()` method.
 
-Command handlers can extend from one of two possible classes. This being the `SyncCommandHandler` class, and the `AsyncCommandHandler` class. As the name implies, the `SyncCommandHandler` should be used for commands which do not require asynchronous functionalist, while the `AsyncCommandHandler` should be used for commands which do.
+Command handlers can extend from one of two possible classes. This being the `SyncCommandHandler` class, and the `AsyncCommandHandler` class. As the name implies, the `SyncCommandHandler` should be used for commands which do not require asynchronous functionality, while the `AsyncCommandHandler` should be used for commands which do.
 
 For example, the `OpenGuiCommandHandler` requires database access in order to verify that the entered gui name is valid. All database queries need to be run asynchronously as to not block the main server thread. The `TicketRenameCommandHandler`, however, does not need to be run asynchronously, as it does not require database access.
+
+Within all command handlers, you'll be able to find a couple of methods.
+* checkSync() - Checks things such as syntax, whether the correct number of arguments have been entered etc
+* checkAsync() (Async Command Handler only) - Checks whether things such as gui names are valid in the database
+* execute() - Performs the actions for the command. This is run either sync or async depending on the command handler it extends from.
