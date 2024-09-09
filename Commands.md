@@ -13,7 +13,7 @@ The plugin's commands are divided up into multiple different categories.
 * /tshop ticket ... - Holds all ticket-related commands.
 * /tshop link ... - Holds all link-related commands.
 
-## Gui Commands
+## **Gui Commands**
 ### `/tshop gui create`
 Creates a new gui.
 
@@ -134,7 +134,7 @@ Examples:
 * `/tshop gui searchTickets testGui "Sunny Station"`
 * `/tshop gui searchTickets exampleGui sunny`
 
-## Ticket Commands
+## **Ticket Commands**
 ### `/tshop ticket create`
 Creates a ticket shop ticket and gives it to the player.
 
@@ -171,7 +171,7 @@ Examples:
 * `/tshop ticket setTraincartsTicket "FLR Rail 1"`
 * `/tshop ticket setTraincartsTicket ocean_1`
 
-## Links
+## **Link Commands**
 ### `/tshop link create`
 Creates a link item to another Gui.
 
