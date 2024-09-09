@@ -14,7 +14,6 @@ The plugin's commands are divided up into multiple different categories.
 * /tshop link ... - Holds all link-related commands.
 
 ## Gui Commands
-
 ### `/tshop gui create`
 Creates a new gui.
 
@@ -134,3 +133,68 @@ Format: `/tshop gui searchTickets <Gui ID> <Search Term>`
 Examples:
 * `/tshop gui searchTickets testGui "Sunny Station"`
 * `/tshop gui searchTickets exampleGui sunny`
+
+## Ticket Commands
+### `/tshop ticket create`
+Creates a ticket shop ticket and gives it to the player.
+
+Format: `/tshop ticket create <Traincarts Ticket Name> <Optional Display Name>`
+
+Examples:
+* `/tshop ticket create FLR_TICKET_1 "FLR to the Moon!"`
+* `/tshop ticket create "dock railway" "Ticket to the Dock"`
+
+### `/tshop ticket rename`
+Changes the display name of a held ticket shope ticket item.
+
+Format: `/tshop ticket rename <New Name>`
+
+Examples:
+* `/tshop ticket rename "Ticket to the Sun!"`
+* `/tshop ticket rename "&1Chat Colour Format!"`
+
+### `/tshop ticket setPurchaseMessage`
+Adds a purchase message to the held ticket to be displayed when a ticket item is purchased.
+
+Format: `/tshop ticket setPurchaseMessage <Purchase Message>`
+
+Examples:
+* `/tshop ticket setPurchaseMessage "Welcome to docklands railway!"`
+* `/tshop ticket setPurchaseMessage "Head to platform 5 to use this ticket!"`
+
+### `/tshop ticket setTraincartsTicket`
+Sets the traincarts ticket tied to this ticket shop ticket
+
+Format: `/tshop ticket setTraincartsTicket <Traincarts Ticket Name>`
+
+Examples:
+* `/tshop ticket setTraincartsTicket "FLR Rail 1"`
+* `/tshop ticket setTraincartsTicket ocean_1`
+
+## Links
+### `/tshop link create`
+Creates a link item to another Gui.
+
+Format: `/tshop link create <Linked Gui ID> <Optional Display Name>`
+
+Examples:
+* `/tshop link create testGui "Click me to go to TestGui!"`
+* `/tshop link create exampleGui`
+
+### `/tshop link rename`
+Renames the held link item.
+
+Format: `/tshop link rename <New Name>`
+
+Examples:
+* `/tshop link rename "Click me to go here!"`
+* `/tshop link rename "&bChat Formatted!"`
+
+### `/tshop link setDestinationPage`
+Sets the destination page to open the destination Gui at.
+
+Format: `/tshop link setDestinationPage <Page Number>`
+
+Examples:
+* `/tshop link setDestinationPage 4`
+* `/tshop link setDestinationPage 0`
