@@ -31,3 +31,10 @@ Within all command handlers, you'll be able to find a couple of methods.
 ### Tab completion
 Tab completion refers to the ability to press "tab" while typing a command, and to have it autofill the next argument.
 
+All tab completions within the plugin are first routed through the `MainTabCompleter` class. This class contains a method called `onTabComplete()`, which is called whenever someone types anything following the `/tshop` prefix. Text returned from this method will be displayed as a tab completion for the player.
+
+Each sub-command within the plugin has its own tab completion class. These classes extend from the `ArgumentCompleter` class, which contains some base methods to be used, being the `getCompletions()` and `getNextArgumentCompletion()` methods respectively.
+
+The `getCompletions()` method first determines whether the current argument has already been entered. If it has not, the method will return a list of possible completions to be used for this specific argument. If the argument _has_ already been entered, the `getNextArgumentCompletions()` method will be called. This method will then call the next tab completer based on the current entered argument.
+
+The system currently in place could arguably be made at least slightly more performant. Multiple new tab completion classes have to be instantiated each time the player enters a new letter, and, in theory, it could be possible to avoid object instantiation completely here. This system will likely be changed as part of a larger command system update or refactor down-the-line. 
