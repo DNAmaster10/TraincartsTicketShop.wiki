@@ -37,4 +37,30 @@ Each sub-command within the plugin has its own tab completion class. These class
 
 The `getCompletions()` method first determines whether the current argument has already been entered. If it has not, the method will return a list of possible completions to be used for this specific argument. If the argument _has_ already been entered, the `getNextArgumentCompletions()` method will be called. This method will then call the next tab completer based on the current entered argument.
 
-The system currently in place could arguably be made at least slightly more performant. Multiple new tab completion classes have to be instantiated each time the player enters a new letter, and, in theory, it could be possible to avoid object instantiation completely here. This system will likely be changed as part of a larger command system update or refactor down-the-line. 
+The system currently in place could arguably be made at least slightly more performant. Multiple new tab completion classes have to be instantiated each time the player enters a new letter, and, in theory, it could be possible to avoid object instantiation completely here. This system will likely be changed as part of a larger command system update or refactor down-the-line.
+
+# Event Handlers
+The ticket shop plugin relies on multiple different event handlers in order to function. These event handlers can be found under the util.eventhandlers package.
+
+Event handlers are called when their respective "event" gets fired. For example, the `PlayerQuitEventHandler`, which contains a method called `onPlayerQuit()`, is fired whenever a player disconnects from the server.
+
+Most event handlers within the plugin will call other related methods in order to handle their corresponding event.
+
+Inventory related events are used for recognizing and acting upon interactions with Guis. An important step within these class's handle method is to make sure the clicked inventory is in fact a Gui, and not an unrelated inventory. How this is done will be explained further in the section on Guis.
+
+Many events, including most inventory events, can be cancelled by the plugin. For example, it's possible to cancel the event which is fired whenever a player adds an item to an inventory. This will cause the item to go back into the player's cursor. This can be used to ensure players are not able to withdraw items from the inventory when they shouldn't be able to, and can prevent players from putting items into the Gui when they shouldn't.
+
+## InventoryClickEventHandler
+This event is fired whenever a player clicks an open inventory, regardless of the type. For example, a player clicking inside a double chest will fire this event.
+
+The event is used within Guis to handle button, link, and ticket clicks within the Gui. 
+## InventoryCloseEventHandler
+This event is fired whenever a player closes an open inventory by, for example, pressed "e" on their keyboard.
+
+This is used for the edit Gui in order to save the contents of the inventory to the database.
+
+An important thing to note is that this event is also fired when the player disconnects from the server, and also when a new inventory is opened. Going between pages within the edit Gui, despite not directly closing the Gui, will fire this event. This is because each page is actually a separate inventory, so opening the next page will close the inventory currently open. It's important to take this into account when saving inventories within the edit Gui.
+## InventoryDragEventHandler
+This event is fired whenever a player drags a stack of items across an inventory.
+
+This is 
