@@ -1,38 +1,155 @@
-# Installation
+# Creating a Gui
+To create a Gui in Traincarts Ticket Shop, you can run:
 
-_Please ensure that the [Traincarts Plugin](https://www.spigotmc.org/resources/traincarts.39592/) is installed before proceeding. Traincarts Ticket Shop will not work without Traincarts installed_
+```
+/tshop gui create <Gui ID>
+```
 
-The first step to install Traincarts Ticket Shop is to drag the plugin jar into your server's plugin folder. After restarting the server, a new directory containing the plugin's configuration file and an SQLite database file should be created.
+This will create a Gui with the specified Gui ID. The Gui ID will be used to reference the Gui in other commands. If you plan to use the Gui on signs, ensure that the ID is short enough to fit on a sign.
 
-See the configuration section to finish setting up the plugin. The default settings should work fine as they are, but you may decide that you want or need something changed.
+For example:
 
-## SQLite
+```
+/tshop gui create testGui
+```
 
-The default storage mechanism used by this plugin is SQLite. For larger servers, a more robust database solution would be preferable, but for smaller servers, SQLite should work well-enough. No additional changes need to be made if you choose to use SQLite.
+Once created, a Gui can be opened for the first time using:
 
-You may change the database.database field within the config to change the default file name used for the database file. Note that changing this config option after already using the plugin will require that you also update the existing .db file name such that the plugin is able to find your database.
+```
+/tshop gui open <Gui ID>
+```
 
-## MariaDB
+To change the display name, or 'title' of the Gui, you can use:
 
-This guide assumes you already have a basic understanding of working with MariaDB.
+```
+/tshop gui rename <Gui ID> <New Name>
+```
 
-The first step for setting up Traincarts Ticket Shop to work with MariaDB is to create a new database and a user account for the plugin to use.
+For example:
 
-Traincarts Ticket Shop needs to be able to:
-* Create, delete, and alter tables within the database.
-* Insert, update, and delete rows.
-* Select, and read data from, the database.
+```
+/tshop gui rename testGui "<yellow>This is a yellow title!"
+```
 
-Ensure that these privileges are granted to the user account for the plugin.
+### Adding tickets
+Traincarts Ticket Shop uses custom ticket items, referred to as 'Ticket Shop Tickets'. These ticket items contain a reference to a Traincarts ticket, and when purchased, will give the player a 'vanilla' Traincarts ticket item.
 
-After this has been done, you'll need to update the config file for the plugin with the new database information, including the database name, port, user account, and host.
+There are two methods to create a Ticket Shop Ticket. Using a command, you can run:
+```
+/tshop ticket create <Traincarts Ticket Name>
+```
+This will give you a Ticket Shop Ticket item, which you can further customise.
 
-After restarting the server, the plugin should automatically create the necessary tables within the database. Future plugin updates may need to make alterations to the table structure within the database, so it's important that the user account used for the plugin continues to have table creation, deletion, and alter privileges.
+To set the display name for a held ticket item, you can use:
+```
+/tshop ticket rename <New Display Name>
+```
+To set the purchase message for a ticket, you can use:
+```
+/tshop ticket setPurchaseMessage <New Purchase Message>
+```
+If enabled, a custom price can be set for the ticket, using:
+```
+/tshop ticket setPrice <New Price>
+```
+Alternatively, a Ticket Shop Ticket can be created by dragging a Traincarts Ticket into an edit Gui, which will automatically convert the Traincarts Ticket to a Ticket Shop Ticket item, which can be retrieved from the Gui for further editing.
 
-## Further advice
+Once obtained, tickets can be inserted into a Gui by running:
+```
+/tshop gui edit <Gui ID>
+```
+This will open an 'Edit Gui', which allows for Ticket Shop items to be inserted. Changes are saved automatically when going between pages, or when the Gui is closed.
+![img.png](img.png)
 
-We recommend creating routine database backups. By default, the plugin should disable itself in the event of a failed database modification as a failsafe mechanism, however this doesn't fully guarantee data loss or corruption.
+### Links
+A 'Link' in Traincarts Ticket Shop is a special item which allows for multiple Guis to be linked together. These functional similarly to a hyperlink in your browser, and when clicked, will open up a different Gui.
 
-# Setting Up Permissions
+This allows for Guis to be divided up into different categories. For example, you may want to have a separate Gui for high-speed tickets and local line tickets.
 
-Traincarts Ticket Shop was built to be used with a permissions manager, such as Luck Perms. Most, if not all, commands within the plugin _will not work_ without a permissions manager, even when using /op. You'll need to grant access to plugin commands in order to start using the plugin. By default, all permissions are disabled for all players. For a list of permission nodes and their description, refer to the section on the plugin's permissions.
+To create a Link item, use:
+```
+/tshop link create <Gui ID>
+```
+The Gui ID parameter is the ID of the Gui to link to.
+
+When run, the above command will give you a link item in your inventory.
+
+To set the destination page of a held link item, you can run:
+```
+/tshop link setDestinationPage <Page Number>
+```
+When clicked, the link will try to open the destination Gui on the specified page.
+
+Similarly to tickets, a Link item can be renamed using:
+
+```
+/tshop link rename <New Display Name>
+```
+
+To add a Link item to a Gui, simply open the Gui in edit mode, and drop the Link into the opened inventory.
+
+For example, adding the Link to a Gui called 'Mainline Tickets', once clicked, will open the 'Subline Tickets' Gui.
+![img_1.png](img_1.png)
+
+### Gui Signs
+Guis can be opened using in-game signs, instead of a command. The 'Sign Identifier' and line in which it should be entered can be changed in the config. By default, Gui signs use the following format:
+```
+[tshop]
+<Gui ID> <Option Page Number>
+Any other text
+Any other text
+```
+For example:
+```
+[tshop]
+testGui 3
+Please click
+me!
+```
+![sign_example.png](sign_example.png)
+
+### Gui Editors
+By default, only the owner of a Gui can edit its contents. In some cases, you may want to allow other players to edit your Gui.
+
+To accomplish this, it's possible to add 'editors' to a Gui, who will be able to edit the Gui's contents.
+
+To add an editor to a Gui, use:
+```
+/tshop gui addEditor <Gui ID> <Player Username>
+```
+For example:
+``` 
+/tshop gui addEditor testGui DNAmaster10
+```
+Editors can later be removed, using:
+``` 
+/tshop gui removeEditor <Gui ID> <Player Username>
+```
+
+a
+
+a
+
+a
+
+a
+
+a
+
+a
+
+a
+
+a
+
+a
+
+a
+
+a
+
+a
+
+a
+
+a
