@@ -16,7 +16,7 @@ SQLite is the default database type used with Traincarts Ticket Shop. When the p
 For more information, refer to the [Configuration](#configuration) section of this guide.
 
 ## MariaDB
-To use MariaDB with Traincarts Ticket Shop, first ensure you have MariaDB installed correctly. See [here](https://mariadb.com/kb/en/getting-installing-and-upgrading-mariadb/?utm_source=chatgpt.com) for a guide setting up MariaDB for the first time.
+To use MariaDB with Traincarts Ticket Shop, first ensure you have MariaDB installed correctly. See [here](https://mariadb.com/kb/en/getting-installing-and-upgrading-mariadb/) for a guide setting up MariaDB for the first time.
 
 After MariaDB is installed, you'll need to create a database for Traincarts Ticket Shop to use. See the [Configuration](#configuration) section of this guide to see to how to set up the connection to MariaDB.
 
